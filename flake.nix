@@ -28,6 +28,10 @@
 
         cargoLock.lockFile = ./Cargo.lock;
 
+        # nixpkgs links aws-lc and sqlite from the system instead of vendoring them
+        nativeBuildInputs = [final.pkg-config];
+        buildInputs = [final.aws-lc final.sqlite];
+
         meta = {
           description = "Keyboard-centric PostgreSQL table viewer for the terminal";
           homepage = "https://github.com/redsuperbat/tablezz";
